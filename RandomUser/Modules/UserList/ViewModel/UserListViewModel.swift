@@ -14,8 +14,8 @@ protocol UserListViewModelProtocol: AnyObject {
 }
 
 final class UserListViewModel {
-    private var apiClient: APIClient
-    private var localStorageManager: LocalStorageManager
+    private var apiClient: APIClientMananing
+    private var localStorageManager: LocalStorageManaging
     private var users = [User]()
     private var filteredUsers = [User]()
     private var currentPage: Int = 1
@@ -26,7 +26,7 @@ final class UserListViewModel {
     weak var coordinator: UserListCoordinator?
     
     
-    init(apiClient: APIClient, localStorageManager: LocalStorageManager) {
+    init(apiClient: APIClientMananing, localStorageManager: LocalStorageManaging) {
         self.apiClient = apiClient
         self.localStorageManager = localStorageManager
         setupObservers()

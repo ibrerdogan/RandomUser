@@ -13,8 +13,8 @@ protocol BookmarksViewModelProtocol: AnyObject {
 final class BookmarksViewModel {
     weak var coordinator: BookmarksCoordinator?
     weak var delegate: BookmarksViewModelProtocol?
-    private var localStorageManager: LocalStorageManager
-    init(localStorageManager: LocalStorageManager) {
+    private var localStorageManager: LocalStorageManaging
+    init(localStorageManager: LocalStorageManaging) {
         self.localStorageManager = localStorageManager
         setupObservers()
     }

@@ -9,7 +9,7 @@ import Foundation
 import CoreLocation
 
 final class UserDetailViewModel {
-    private var localStorageManager: LocalStorageManager
+    private var localStorageManager: LocalStorageManaging
     private(set) var user: User
     
     var coordinate: CLLocationCoordinate2D? {
@@ -18,7 +18,7 @@ final class UserDetailViewModel {
             return CLLocationCoordinate2D(latitude: lat, longitude: lon)
         }
     
-    init(user: User, localStorageManager: LocalStorageManager) {
+    init(user: User, localStorageManager: LocalStorageManaging) {
         self.user = user
         self.localStorageManager = localStorageManager
     }

@@ -14,8 +14,10 @@ enum APIError: Error {
     case decodingError(Error)
     case networkError(Error)
 }
-
-final class APIClient {
+protocol APIClientMananing: AnyObject {
+    func request<T: Decodable>(endpoint: Endpoint) async throws -> T
+}
+final class APIClient: APIClientMananing {
     private let session: URLSession
     
     init(session: URLSession = .shared) {

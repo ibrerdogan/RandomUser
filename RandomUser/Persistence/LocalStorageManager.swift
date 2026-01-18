@@ -6,7 +6,13 @@
 //
 
 import Foundation
-final class LocalStorageManager {
+protocol LocalStorageManaging: AnyObject {
+    func manageUserBookMark(for user: User)
+    func getUsers() -> [User]
+    func userExists(for user: User) -> Bool
+}
+
+final class LocalStorageManager: LocalStorageManaging {
     private let userDefaults = UserDefaults.standard
     private let usersKey = "SavedUsers"
     func manageUserBookMark(for user: User) {
