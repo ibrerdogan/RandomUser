@@ -8,9 +8,10 @@
 import Foundation
 extension UserListViewController: UserListViewModelProtocol {
     
-    func changedUserBookmarkStatus(for user: User, in indexPath: IndexPath) {
-        if let cell = userListTableView.cellForRow(at: indexPath) as? UserCell {
-            cell.configure(with: user, bookmarked: viewModel.isBookmarked(for: indexPath))
+    func changedUserBookmarkStatus(for user: User) {
+        DispatchQueue.main.async {[weak self] in
+            guard let strongSelf = self else {return}
+            strongSelf.userListTableView.reloadData()
         }
     }
     

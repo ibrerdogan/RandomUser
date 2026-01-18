@@ -31,8 +31,8 @@ final class BookmarksViewModel {
         localStorageManager.getUsers().count
     }
     
-    func getUser(for indexPath: IndexPath) -> User{
-        localStorageManager.getUsers()[indexPath.row]
+    func getUser(for index: Int) -> User{
+        localStorageManager.getUsers()[index]
     }
     
     func manageUserBookMark(for user: User) {

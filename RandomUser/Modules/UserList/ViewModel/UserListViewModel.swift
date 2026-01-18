@@ -9,7 +9,7 @@ import Foundation
 protocol UserListViewModelProtocol: AnyObject {
     func updateList(with users: [User])
     func addNewUsers(with newUsers: [User])
-    func changedUserBookmarkStatus(for user: User, in indexPath: IndexPath)
+    func changedUserBookmarkStatus(for user: User)
     func didFail(with error: String)
 }
 
@@ -79,8 +79,8 @@ final class UserListViewModel {
         isSearching ? filteredUsers.count : users.count
     }
     
-    func getUser(for indexPath: IndexPath) -> User {
-        isSearching ? filteredUsers[indexPath.row] :  users[indexPath.row]
+    func getUser(for index: Int) -> User {
+        isSearching ? filteredUsers[index] :  users[index]
     }
     
     func setMakingSearch(isSearching: Bool) {
@@ -108,8 +108,8 @@ final class UserListViewModel {
         localStorageManager.manageUserBookMark(for: user)
     }
     
-    func isBookmarked(for indexPath: IndexPath) -> Bool {
-        localStorageManager.userExists(for: isSearching ? filteredUsers[indexPath.row] :  users[indexPath.row])
+    func isBookmarked(for index: Int) -> Bool {
+        localStorageManager.userExists(for: isSearching ? filteredUsers[index] :  users[index])
     }
     
     private func setupObservers() {
@@ -130,8 +130,7 @@ final class UserListViewModel {
         guard let user = notification.userInfo?["user"] as? User else { return }
         if let index = users.firstIndex(where: { $0.login.uuid == user.login.uuid }) {
             users[index] = user
-            let indexPath = IndexPath(row: index, section: 0)
-            delegate?.changedUserBookmarkStatus(for: user, in: indexPath)
+            delegate?.changedUserBookmarkStatus(for: user)
         }
     }
 

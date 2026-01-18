@@ -14,7 +14,7 @@ extension UserListViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if let cell = userListTableView.dequeueReusableCell(withIdentifier: "UserCell", for: indexPath) as? UserCell {
-            cell.configure(with: viewModel.getUser(for: indexPath),bookmarked: viewModel.isBookmarked(for: indexPath))
+            cell.configure(with: viewModel.getUser(for: indexPath.row),bookmarked: viewModel.isBookmarked(for: indexPath.row))
             cell.delegate = self
             return cell
         }
@@ -30,7 +30,7 @@ extension UserListViewController: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        viewModel.didSelectUser(with: viewModel.getUser(for: indexPath))
+        viewModel.didSelectUser(with: viewModel.getUser(for: indexPath.row))
     }
     
     
