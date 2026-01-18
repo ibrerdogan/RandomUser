@@ -20,11 +20,17 @@ class BookmarksCoordinator: Coordinator {
     func start() {
         let viewModel = container.createBookmarksViewModel()
         let vc = BookmarksViewController(viewModel: viewModel)
-        vc.viewModel.coordinator = self
+        viewModel.onRoute = { [weak self] user in
+            guard let strongSelf = self else {return}
+            switch user {
+            case .userDetail(let user):
+                strongSelf.showUserDetail(user: user)
+            }
+        }
         navigationController.pushViewController(vc, animated: false)
     }
     
-    func showUserDetail(user: User) {
+    private func showUserDetail(user: User) {
         let viewModel = container.createUserDetailsViewModel(user: user)
         let detailVC = UserDetailViewController(viewModel: viewModel)
         detailVC.hidesBottomBarWhenPushed = true

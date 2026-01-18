@@ -105,7 +105,7 @@ extension BookmarksViewController: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        viewModel.coordinator?.showUserDetail(user: viewModel.getUser(for: indexPath))
+        viewModel.onRoute?(.userDetail(viewModel.getUser(for: indexPath)))
     }
     
 }

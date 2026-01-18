@@ -6,12 +6,16 @@
 //
 
 import Foundation
+
+enum BookmarkRoute {
+    case userDetail(User)
+}
 protocol BookmarksViewModelProtocol: AnyObject {
     func updateUI()
 }
 
 final class BookmarksViewModel {
-    weak var coordinator: BookmarksCoordinator?
+    var onRoute: ((BookmarkRoute) -> ())?
     weak var delegate: BookmarksViewModelProtocol?
     private var localStorageManager: LocalStorageManaging
     init(localStorageManager: LocalStorageManaging) {

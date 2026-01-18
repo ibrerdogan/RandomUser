@@ -20,12 +20,18 @@ class UserListCoordinator: Coordinator {
     func start() {
         let viewModel = container.createUserlistViewModel()
         let vc = UserListViewController(viewModel: viewModel)
-        vc.viewModel.coordinator = self
+        viewModel.onRoute = { [weak self] user in
+            guard let strongSelf = self else {return}
+            switch user {
+            case .userDetail(let user):
+                strongSelf.showUserDetail(with: user)
+            }
+        }
         navigationController.pushViewController(vc, animated: false)
     }
     
-    func showUserDetail(with user: User) {
-        let viewModel = container.createUserDetailsViewModel(user: user)
+   private func showUserDetail(with user: User) {
+         let viewModel = container.createUserDetailsViewModel(user: user)
         let detailVC = UserDetailViewController(viewModel: viewModel)
         detailVC.hidesBottomBarWhenPushed = true
         navigationController.pushViewController(detailVC, animated: true)

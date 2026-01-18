@@ -13,7 +13,12 @@ protocol UserListViewModelProtocol: AnyObject {
     func didFail(with error: String)
 }
 
+enum UserListRoute {
+    case userDetail(User)
+}
+
 final class UserListViewModel {
+    var onRoute: ((UserListRoute) -> Void)?
     private var apiClient: APIClientMananing
     private var localStorageManager: LocalStorageManaging
     private var users = [User]()
@@ -23,7 +28,6 @@ final class UserListViewModel {
     private var isSearching: Bool = false
     
     weak var delegate: UserListViewModelProtocol?
-    weak var coordinator: UserListCoordinator?
     
     
     init(apiClient: APIClientMananing, localStorageManager: LocalStorageManaging) {
@@ -115,6 +119,10 @@ final class UserListViewModel {
             name: .userBookmarkStatusChanged,
             object: nil
         )
+    }
+    
+    func didSelectUser(with user: User) {
+        onRoute?(.userDetail(user))
     }
     
     @objc
