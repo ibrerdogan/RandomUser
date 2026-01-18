@@ -20,8 +20,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         
         let window = UIWindow(windowScene: windowScene)
         self.window = window
-
-        appCoordinator = AppCoordinator(window: window)
+        let container: AppContainer = AppContainer()
+        appCoordinator = AppCoordinator(window: window, container: container)
         appCoordinator?.start()
     }
 
