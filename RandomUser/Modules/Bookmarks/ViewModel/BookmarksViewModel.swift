@@ -17,8 +17,8 @@ protocol BookmarksViewModelProtocol: AnyObject {
 final class BookmarksViewModel {
     var onRoute: ((BookmarkRoute) -> ())?
     weak var delegate: BookmarksViewModelProtocol?
-    private var localStorageManager: LocalStorageManaging
-    init(localStorageManager: LocalStorageManaging) {
+    private var localStorageManager: BookmarksStore
+    init(localStorageManager: BookmarksStore) {
         self.localStorageManager = localStorageManager
         setupObservers()
     }
@@ -28,15 +28,15 @@ final class BookmarksViewModel {
     }
     
     func getUserCount() -> Int {
-        localStorageManager.getUsers().count
+        localStorageManager.all().count
     }
     
     func getUser(for index: Int) -> User{
-        localStorageManager.getUsers()[index]
+        localStorageManager.all()[index]
     }
     
     func manageUserBookMark(for user: User) {
-        localStorageManager.manageUserBookMark(for: user)
+        localStorageManager.toggle(user)
     }
     
     private func setupObservers() {

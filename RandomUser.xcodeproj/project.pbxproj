@@ -26,6 +26,7 @@
 		7F5AAF072E8F10C90080686D /* RandomUserResponseModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F5AAF062E8F10C90080686D /* RandomUserResponseModel.swift */; };
 		7F5BD6CF2E8FA14000F09781 /* UserListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F5BD6CE2E8FA14000F09781 /* UserListViewModel.swift */; };
 		7F8ED4142F1C145600FF2262 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F8ED4132F1C145600FF2262 /* AppContainer.swift */; };
+		7F8ED4162F1D3DDA00FF2262 /* BookmarksStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F8ED4152F1D3DDA00FF2262 /* BookmarksStore.swift */; };
 		7F9595172E9155FB008A7B3D /* ProfileHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F9595162E9155FB008A7B3D /* ProfileHeaderView.swift */; };
 		7F9595192E915633008A7B3D /* AddressCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F9595182E915633008A7B3D /* AddressCardView.swift */; };
 		7F95951B2E915658008A7B3D /* ContactCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F95951A2E915658008A7B3D /* ContactCardView.swift */; };
@@ -88,6 +89,7 @@
 		7F5AAF062E8F10C90080686D /* RandomUserResponseModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomUserResponseModel.swift; sourceTree = "<group>"; };
 		7F5BD6CE2E8FA14000F09781 /* UserListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserListViewModel.swift; sourceTree = "<group>"; };
 		7F8ED4132F1C145600FF2262 /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
+		7F8ED4152F1D3DDA00FF2262 /* BookmarksStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookmarksStore.swift; sourceTree = "<group>"; };
 		7F9595162E9155FB008A7B3D /* ProfileHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileHeaderView.swift; sourceTree = "<group>"; };
 		7F9595182E915633008A7B3D /* AddressCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressCardView.swift; sourceTree = "<group>"; };
 		7F95951A2E915658008A7B3D /* ContactCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactCardView.swift; sourceTree = "<group>"; };
@@ -238,6 +240,7 @@
 			isa = PBXGroup;
 			children = (
 				7F9595252E916813008A7B3D /* LocalStorageManager.swift */,
+				7F8ED4152F1D3DDA00FF2262 /* BookmarksStore.swift */,
 			);
 			path = Persistence;
 			sourceTree = "<group>";
@@ -571,6 +574,7 @@
 				7F95953B2E925FA1008A7B3D /* UserCell.swift in Sources */,
 				7F5AAF022E8F10530080686D /* Endpoint.swift in Sources */,
 				7F9595422E9394BD008A7B3D /* ImageCache.swift in Sources */,
+				7F8ED4162F1D3DDA00FF2262 /* BookmarksStore.swift in Sources */,
 				7F9595342E925F05008A7B3D /* UserListViewController+UITableView.swift in Sources */,
 				7F5AAEB62E8F02620080686D /* SceneDelegate.swift in Sources */,
 				7F5AAF042E8F10720080686D /* APIClient.swift in Sources */,

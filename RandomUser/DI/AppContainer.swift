@@ -8,7 +8,7 @@
 import Foundation
 final class AppContainer {
     lazy var apiClient: APIClientMananing = APIClient()
-    lazy var localStoragre: LocalStorageManaging = LocalStorageManager()
+    lazy var localStoragre: BookmarksStore = LocalStorageManager()
     
     func createUserlistViewModel() -> UserListViewModel {
         return UserListViewModel(apiClient: apiClient, localStorageManager: localStoragre)

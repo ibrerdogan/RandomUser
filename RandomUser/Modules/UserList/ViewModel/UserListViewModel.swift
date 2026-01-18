@@ -20,7 +20,7 @@ enum UserListRoute {
 final class UserListViewModel {
     var onRoute: ((UserListRoute) -> Void)?
     private var apiClient: APIClientMananing
-    private var localStorageManager: LocalStorageManaging
+    private var localStorageManager: BookmarksStore
     private var users = [User]()
     private var filteredUsers = [User]()
     private var currentPage: Int = 1
@@ -30,7 +30,7 @@ final class UserListViewModel {
     weak var delegate: UserListViewModelProtocol?
     
     
-    init(apiClient: APIClientMananing, localStorageManager: LocalStorageManaging) {
+    init(apiClient: APIClientMananing, localStorageManager: BookmarksStore) {
         self.apiClient = apiClient
         self.localStorageManager = localStorageManager
         setupObservers()
@@ -105,11 +105,11 @@ final class UserListViewModel {
     }
     
     func manageUserBookMark(for user: User) {
-        localStorageManager.manageUserBookMark(for: user)
+        localStorageManager.toggle(user)
     }
     
     func isBookmarked(for index: Int) -> Bool {
-        localStorageManager.userExists(for: isSearching ? filteredUsers[index] :  users[index])
+        localStorageManager.userIsBookMarked(isSearching ? filteredUsers[index] :  users[index])
     }
     
     private func setupObservers() {

@@ -12,7 +12,56 @@ protocol LocalStorageManaging: AnyObject {
     func userExists(for user: User) -> Bool
 }
 
-final class LocalStorageManager: LocalStorageManaging {
+final class LocalStorageManager: BookmarksStore {
+    func userIsBookMarked(_ user: User) -> Bool {
+        userExists(for: user)
+    }
+    
+    private struct WeakObserver {
+        weak var value: BookmarksStoreObserving?
+    }
+    
+    private var observers: [UUID: WeakObserver] = [:]
+    
+    @discardableResult
+    func addObserver(_ observer: BookmarksStoreObserving) -> UUID {
+        let id = UUID()
+        observers[id] = WeakObserver(value: observer)
+        return id
+    }
+    
+    func removeObserver(_ id: UUID) {
+        observers.removeValue(forKey: id)
+    }
+    
+    private func notify(_ change: BookmarkChange) {
+        // nil olmuş observer'ları da temizle
+        observers = observers.filter { $0.value.value != nil }
+        for (_, weakObs) in observers {
+            weakObs.value?.bookmarksStore(self, didChange: change)
+        }
+    }
+    
+    func all() -> [User] {
+        getAllUsers()
+    }
+
+    func contains(_ user: User) -> Bool {
+        userExists(for: user)
+    }
+
+    func toggle(_ user: User) {
+        let exists = userExists(for: user)
+
+        manageUserBookMark(for: user) // senin mevcut toggle mantığın buysa
+
+        if exists {
+            notify(.removed(user))
+        } else {
+            notify(.added(user))
+        }
+    }
+    
     private let userDefaults = UserDefaults.standard
     private let usersKey = "SavedUsers"
     func manageUserBookMark(for user: User) {
@@ -30,7 +79,7 @@ final class LocalStorageManager: LocalStorageManaging {
             
     }
     
-    func getUsers() -> [User] {
+    func getAllUsers() -> [User] {
         guard let data = userDefaults.data(forKey: usersKey) else {
             return []
         }
@@ -57,13 +106,13 @@ final class LocalStorageManager: LocalStorageManaging {
     }
     
     private func addUser(_ user: User) {
-        var users = getUsers()
+        var users = getAllUsers()
         users.append(user)
         saveUsers(users)
     }
     
     private func removeUser(_ user: User) {
-        var users = getUsers()
+        var users = getAllUsers()
         users.removeAll(where: {$0.login.uuid == user.login.uuid})
         saveUsers(users)
     }
@@ -74,7 +123,7 @@ final class LocalStorageManager: LocalStorageManaging {
     }
     
     func userExists(for user: User) -> Bool {
-        let users = getUsers()
+        let users = getAllUsers()
         return users.contains(where: { $0.login.uuid == user.login.uuid })
     }
 }
