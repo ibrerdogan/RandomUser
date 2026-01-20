@@ -8,7 +8,7 @@
 import Foundation
 extension UserListViewController: UserListViewModelProtocol {
     
-    func changedUserBookmarkStatus(for user: User) {
+    func changedUserBookmarkStatus() {
         DispatchQueue.main.async {[weak self] in
             guard let strongSelf = self else {return}
             strongSelf.userListTableView.reloadData()

@@ -8,17 +8,18 @@
 import Foundation
 final class AppContainer {
     lazy var apiClient: APIClientMananing = APIClient()
-    lazy var localStoragre: BookmarksStore = LocalStorageManager()
+    lazy var localStorage: LocalStorageProtocol = LocalStorage()
+    lazy var bookmarkUserStore: BookmarkUserStoreProtocol = BookmarkUserStore(localStoragde: localStorage)
     
     func createUserlistViewModel() -> UserListViewModel {
-        return UserListViewModel(apiClient: apiClient, localStorageManager: localStoragre)
+        return UserListViewModel(apiClient: apiClient, localStorageManager: bookmarkUserStore)
     }
     
     func createBookmarksViewModel() -> BookmarksViewModel {
-        return BookmarksViewModel(localStorageManager: localStoragre)
+        return BookmarksViewModel(localStorageManager: bookmarkUserStore)
     }
     
     func createUserDetailsViewModel(user: User) -> UserDetailViewModel {
-        return UserDetailViewModel(user: user, localStorageManager: localStoragre)
+        return UserDetailViewModel(user: user, localStorageManager: bookmarkUserStore)
     }
 }

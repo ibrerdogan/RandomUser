@@ -9,7 +9,7 @@ import Foundation
 import CoreLocation
 
 final class UserDetailViewModel {
-    private var localStorageManager: BookmarksStore
+    private var localStorageManager: BookmarkUserStoreProtocol
     private(set) var user: User
     
     var coordinate: CLLocationCoordinate2D? {
@@ -18,7 +18,7 @@ final class UserDetailViewModel {
             return CLLocationCoordinate2D(latitude: lat, longitude: lon)
         }
     
-    init(user: User, localStorageManager: BookmarksStore) {
+    init(user: User, localStorageManager: BookmarkUserStoreProtocol) {
         self.user = user
         self.localStorageManager = localStorageManager
     }
@@ -34,10 +34,10 @@ final class UserDetailViewModel {
     }
     
     func isBookmarked() -> Bool {
-        localStorageManager.userIsBookMarked(user)
+        localStorageManager.userIsBookmarked(user)
     }
     
     func toggleBookmark() {
-        localStorageManager.toggle(user)
+        localStorageManager.toggleBookmark(for: user)
     }
 }

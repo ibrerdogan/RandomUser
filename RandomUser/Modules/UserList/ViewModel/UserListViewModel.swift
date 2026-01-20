@@ -6,10 +6,11 @@
 //
 
 import Foundation
+import Combine
 protocol UserListViewModelProtocol: AnyObject {
     func updateList(with users: [User])
     func addNewUsers(with newUsers: [User])
-    func changedUserBookmarkStatus(for user: User)
+    func changedUserBookmarkStatus()
     func didFail(with error: String)
 }
 
@@ -19,8 +20,9 @@ enum UserListRoute {
 
 final class UserListViewModel {
     var onRoute: ((UserListRoute) -> Void)?
+    private var cancellable = Set<AnyCancellable>()
     private var apiClient: APIClientMananing
-    private var localStorageManager: BookmarksStore
+    private var localStorageManager: BookmarkUserStoreProtocol
     private var users = [User]()
     private var filteredUsers = [User]()
     private var currentPage: Int = 1
@@ -30,14 +32,14 @@ final class UserListViewModel {
     weak var delegate: UserListViewModelProtocol?
     
     
-    init(apiClient: APIClientMananing, localStorageManager: BookmarksStore) {
+    init(apiClient: APIClientMananing, localStorageManager: BookmarkUserStoreProtocol) {
         self.apiClient = apiClient
         self.localStorageManager = localStorageManager
         setupObservers()
     }
     
     deinit {
-        NotificationCenter.default.removeObserver(self)
+        cancellable.removeAll()
     }
     
     func fetchUsers() async {
@@ -105,20 +107,18 @@ final class UserListViewModel {
     }
     
     func manageUserBookMark(for user: User) {
-        localStorageManager.toggle(user)
+        localStorageManager.toggleBookmark(for: user)
     }
     
     func isBookmarked(for index: Int) -> Bool {
-        localStorageManager.userIsBookMarked(isSearching ? filteredUsers[index] :  users[index])
+        localStorageManager.userIsBookmarked(isSearching ? filteredUsers[index] :  users[index])
     }
     
     private func setupObservers() {
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleBookmarkStatusChange(_:)),
-            name: .userBookmarkStatusChanged,
-            object: nil
-        )
+        localStorageManager.bookmarkedUsersPublisher.sink { [weak self] user in
+            guard let strongSelf = self else {return}
+            strongSelf.delegate?.changedUserBookmarkStatus()
+        }.store(in: &cancellable)
     }
     
     func didSelectUser(with user: User) {
@@ -130,7 +130,7 @@ final class UserListViewModel {
         guard let user = notification.userInfo?["user"] as? User else { return }
         if let index = users.firstIndex(where: { $0.login.uuid == user.login.uuid }) {
             users[index] = user
-            delegate?.changedUserBookmarkStatus(for: user)
+            //delegate?.changedUserBookmarkStatus(for: user)
         }
     }
 

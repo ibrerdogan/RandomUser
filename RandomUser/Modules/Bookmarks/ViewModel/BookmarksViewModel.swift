@@ -6,7 +6,7 @@
 //
 
 import Foundation
-
+import Combine
 enum BookmarkRoute {
     case userDetail(User)
 }
@@ -15,37 +15,35 @@ protocol BookmarksViewModelProtocol: AnyObject {
 }
 
 final class BookmarksViewModel {
+    private var cancellable = Set<AnyCancellable>()
     var onRoute: ((BookmarkRoute) -> ())?
     weak var delegate: BookmarksViewModelProtocol?
-    private var localStorageManager: BookmarksStore
-    init(localStorageManager: BookmarksStore) {
+    private var localStorageManager: BookmarkUserStoreProtocol
+    init(localStorageManager: BookmarkUserStoreProtocol) {
         self.localStorageManager = localStorageManager
         setupObservers()
     }
     
     deinit {
-        NotificationCenter.default.removeObserver(self)
+        cancellable.removeAll()
     }
     
     func getUserCount() -> Int {
-        localStorageManager.all().count
+        localStorageManager.getBookmarkedUserCount()
     }
     
     func getUser(for index: Int) -> User{
-        localStorageManager.all()[index]
+        localStorageManager.getBookmarkedUser(for: index)
     }
     
     func manageUserBookMark(for user: User) {
-        localStorageManager.toggle(user)
+        localStorageManager.toggleBookmark(for: user)
     }
     
     private func setupObservers() {
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleBookmarkStatusChange(_:)),
-            name: .userBookmarkStatusChanged,
-            object: nil
-        )
+        localStorageManager.bookmarkedUsersPublisher.sink { [weak self] user in
+            self?.delegate?.updateUI()
+        }.store(in: &cancellable)
     }
     
     @objc
