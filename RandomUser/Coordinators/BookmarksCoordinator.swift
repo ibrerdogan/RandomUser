@@ -10,22 +10,28 @@ import UIKit
 
 class BookmarksCoordinator: Coordinator {
     var navigationController: UINavigationController
-    var localStorageManager: LocalStorageManager
+    private var container: AppContainer
     
-    init(navigationController: UINavigationController, localStorageManager: LocalStorageManager) {
+    init(navigationController: UINavigationController, container: AppContainer) {
         self.navigationController = navigationController
-        self.localStorageManager = localStorageManager
+        self.container = container
     }
     
     func start() {
-        let viewModel = BookmarksViewModel(localStorageManager: localStorageManager)
+        let viewModel = container.createBookmarksViewModel()
         let vc = BookmarksViewController(viewModel: viewModel)
-        vc.viewModel.coordinator = self
+        viewModel.onRoute = { [weak self] user in
+            guard let strongSelf = self else {return}
+            switch user {
+            case .userDetail(let user):
+                strongSelf.showUserDetail(user: user)
+            }
+        }
         navigationController.pushViewController(vc, animated: false)
     }
     
-    func showUserDetail(user: User) {
-        let viewModel = UserDetailViewModel(user: user,localStorageManager: localStorageManager)
+    private func showUserDetail(user: User) {
+        let viewModel = container.createUserDetailsViewModel(user: user)
         let detailVC = UserDetailViewController(viewModel: viewModel)
         detailVC.hidesBottomBarWhenPushed = true
         navigationController.pushViewController(detailVC, animated: true)

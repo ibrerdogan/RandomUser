@@ -10,24 +10,28 @@ import UIKit
 
 class UserListCoordinator: Coordinator {
     var navigationController: UINavigationController
-    var localStorageManager: LocalStorageManager
-    private var apiClient: APIClient
+    private var container: AppContainer
     
-    init(navigationController: UINavigationController, localStorageManager: LocalStorageManager) {
+    init(navigationController: UINavigationController, container: AppContainer) {
         self.navigationController = navigationController
-        self.localStorageManager = localStorageManager
-        self.apiClient = APIClient()
+        self.container = container
     }
     
     func start() {
-        let viewModel = UserListViewModel(apiClient: apiClient, localStorageManager: localStorageManager)
+        let viewModel = container.createUserlistViewModel()
         let vc = UserListViewController(viewModel: viewModel)
-        vc.viewModel.coordinator = self
+        viewModel.onRoute = { [weak self] user in
+            guard let strongSelf = self else {return}
+            switch user {
+            case .userDetail(let user):
+                strongSelf.showUserDetail(with: user)
+            }
+        }
         navigationController.pushViewController(vc, animated: false)
     }
     
-    func showUserDetail(with user: User) {
-        let viewModel = UserDetailViewModel(user: user, localStorageManager: localStorageManager)
+   private func showUserDetail(with user: User) {
+         let viewModel = container.createUserDetailsViewModel(user: user)
         let detailVC = UserDetailViewController(viewModel: viewModel)
         detailVC.hidesBottomBarWhenPushed = true
         navigationController.pushViewController(detailVC, animated: true)

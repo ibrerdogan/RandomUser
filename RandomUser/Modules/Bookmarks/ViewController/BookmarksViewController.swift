@@ -97,7 +97,7 @@ extension BookmarksViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if let cell = userListTableView.dequeueReusableCell(withIdentifier: "UserCell", for: indexPath) as? UserCell {
-            cell.configure(with: viewModel.getUser(for: indexPath),bookmarked: true)
+            cell.configure(with: viewModel.getUser(for: indexPath.row),bookmarked: true)
             cell.delegate = self
             return cell
         }
@@ -105,7 +105,7 @@ extension BookmarksViewController: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        viewModel.coordinator?.showUserDetail(user: viewModel.getUser(for: indexPath))
+        viewModel.onRoute?(.userDetail(viewModel.getUser(for: indexPath.row)))
     }
     
 }

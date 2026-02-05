@@ -12,22 +12,22 @@ class AppCoordinator: Coordinator {
     var window: UIWindow
     var navigationController: UINavigationController
     var tabBarController: UITabBarController
-    var localStorageManager: LocalStorageManager
-    
+   
     private var usersCoordinator: UserListCoordinator!
     private var bookmarksCoordinator: BookmarksCoordinator!
+    private var container: AppContainer
     
-    init(window: UIWindow) {
+    init(window: UIWindow, container: AppContainer) {
         self.window = window
+        self.container = container
         self.navigationController = UINavigationController()
         self.tabBarController = UITabBarController()
-        self.localStorageManager = LocalStorageManager()
         
     }
     
     func start() {
         let usersNav = UINavigationController()
-        usersCoordinator = UserListCoordinator(navigationController: usersNav, localStorageManager: localStorageManager)
+        usersCoordinator = UserListCoordinator(navigationController: usersNav, container: container)
         usersCoordinator.start()
         usersNav.tabBarItem = UITabBarItem(
             title: "Users",
@@ -36,7 +36,7 @@ class AppCoordinator: Coordinator {
         )
 
         let bookmarksNav = UINavigationController()
-        bookmarksCoordinator = BookmarksCoordinator(navigationController: bookmarksNav, localStorageManager: localStorageManager)
+        bookmarksCoordinator = BookmarksCoordinator(navigationController: bookmarksNav, container: container)
         bookmarksCoordinator.start()
         bookmarksNav.tabBarItem = UITabBarItem(
             title: "Bookmarks",
